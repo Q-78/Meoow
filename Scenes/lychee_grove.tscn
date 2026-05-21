@@ -229,6 +229,25 @@ offset_bottom = 1266.0
 scale = Vector2(0.05, 0.05)
 flat = true
 
+[node name="CatButtonRow" type="HBoxContainer" parent="UI" unique_id=1631407283]
+offset_left = 206.0
+offset_top = 933.0
+offset_right = 382.0
+offset_bottom = 973.0
+scale = Vector2(1.8862947, 1.8862947)
+
+[node name="SesameButton" type="Button" parent="UI/CatButtonRow" unique_id=1704311413]
+layout_mode = 2
+text = "芝麻糊"
+
+[node name="OreoButton" type="Button" parent="UI/CatButtonRow" unique_id=1281303759]
+layout_mode = 2
+text = "奥利奥"
+
+[node name="AlmondButton" type="Button" parent="UI/CatButtonRow" unique_id=1829188838]
+layout_mode = 2
+text = "杏仁糖"
+
 [node name="HTTPRequest" type="HTTPRequest" parent="." unique_id=1878353774]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1694067860]
