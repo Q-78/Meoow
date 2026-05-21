@@ -15,6 +15,20 @@ extends Control
 @onready var close_button: Button = $UI/HelpPanel/CloseButton
 # ==============================
 
+# ==============================
+# 【新增】猫猫选择按钮
+# ==============================
+@onready var sesame_button: Button = $UI/CatButtonRow/SesameButton
+@onready var oreo_button: Button = $UI/CatButtonRow/OreoButton
+@onready var almond_button: Button = $UI/CatButtonRow/AlmondButton
+# ==============================
+
+# ==============================
+# 【新增】当前选择的小猫，会传给 agent 的 current_cat 参数
+# 注意：这里的值要和你 agent 工作流里判断的值保持一致
+# ==============================
+var current_cat: String = "芝麻糊"
+
 @export var character_name: String = "芝麻糊"
 
 # 【修改】HiAgent API 基础地址
@@ -91,7 +105,13 @@ func _ready() -> void:
 
 	help_button.pressed.connect(_on_help_button_pressed)
 	close_button.pressed.connect(_on_close_button_pressed)
-
+	# ==============================
+	# 【新增】连接猫猫切换按钮
+	# ==============================
+	sesame_button.pressed.connect(func(): _change_current_cat("芝麻糊"))
+	oreo_button.pressed.connect(func(): _change_current_cat("奥利奥"))
+	almond_button.pressed.connect(func(): _change_current_cat("杏仁糖"))
+	
 func _setup_help_panel_style() -> void:
 	var panel_style := StyleBoxFlat.new()
 	
@@ -213,9 +233,27 @@ func _on_help_button_pressed() -> void:
 func _on_close_button_pressed() -> void:
 	help_panel.visible = false
 
+# ==============================
+# 【新增】切换传给 agent 的 current_cat 参数
+# ==============================
+func _change_current_cat(cat_name: String) -> void:
+	current_cat = cat_name
+	character_name = cat_name
+	name_label.text = character_name
+	
+	# 【关键】切换猫猫后，清空旧会话
+	# 这样下一次发送消息时，会重新 create_conversation
+	# 并把新的 current_cat 传入 Inputs
+	app_conversation_id = ""
+	
+	message_label.text = "[b]" + character_name + "：[/b]已切换到「" + current_cat + "」。现在和我说句话测试一下吧～"
+	
+	print("已切换 current_cat: ", current_cat)
+	print("已清空 app_conversation_id，下一次发送会重新创建会话")
 
 func _on_send_pressed() -> void:
 	send_message()
+
 
 
 func _on_input_submitted(_text: String) -> void:
@@ -261,14 +299,17 @@ func _create_conversation() -> void:
 	
 	var body_dict = {
 		"UserID": user_id,
-		"Inputs": {}
+		"Inputs": {
+			"current_cat": current_cat
+		}
 	}
-	
+
 	var json_body: String = JSON.stringify(body_dict)
-	
+
 	print("================ 创建会话 ================")
 	print("url: ", url)
 	print("UserID: ", user_id)
+	print("current_cat: ", current_cat)
 	print("json_body: ", json_body)
 	print("========================================")
 	
