@@ -7,8 +7,8 @@
 
 [node name="Tree_Hole" type="Node2D" unique_id=618388545]
 script = ExtResource("1_7muut")
-api_key_normal = "app-o2W7o74J814kusdjkVnOQyo7"
-api_key_test = "app-ZRdm9lxJMFHuBb00O6AbWYEu"
+api_key_normal = "你无权知道api"
+api_key_test = "你无权知道api"
 
 [node name="HTTPRequest" type="HTTPRequest" parent="." unique_id=1256471811]
 
